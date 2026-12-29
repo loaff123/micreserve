@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MicReserve · Wireless microphones</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#c5fd77"/><path d="M6 15h3m2-6v12m4-16v20m4-16v12m2-6h3" stroke="#12242a" stroke-width="2.5"/></svg>MicReserve</strong>
+<button id="help" data-t="Guide|指南"></button><button id="lang">简体中文</button></div></header>
+<main class="wrap">
+<div class="bar intro"><div><div class="eyebrow" id="label"></div>
+<h1 data-t="Wireless mic planner|无线话筒频率规划"></h1></div>
+<button id="reset" disabled data-t="Stage example|舞台样例"></button>
+<button id="edit" class="primary" disabled data-t="Edit frequencies|编辑频率"></button></div>
+<p role="alert" id="error"></p>
+<div id="work" hidden>
+<section class="monitor">
+<div class="bar">
+<h2 data-t="Frequency plan|频率方案"></h2>
+<label for="goal" data-t="Alternatives per channel|每路至少可替换数"></label><select id="goal"></select>
+<button id="compare" data-t="Primary first|主频优先"></button>
+</div>
+<div class="metrics" role="status">
+<div><span data-t="Active mics|使用中"></span><b id="count"></b></div>
+<div><span data-t="Fewest alternatives|最少备选"></span><b id="min"></b></div>
+<div><span data-t="Valid swaps|可行替换"></span><b id="total"></b></div>
+<div><span data-t="Candidates|候选频率"></span><b id="n"></b></div>
+</div>
+<div id="spectrum" role="img"></div>
+<div class="bar legend"><span data-t="Active|主频"></span><span data-t="Switch off|停用"></span><span data-t="Try instead|试换"></span><span data-t="Idle|闲置"></span><small id="profile"></small></div>
+</section>
+<p id="summary"></p>
+<div class="grid">
+<section class="card">
+<h2 data-t="Replacements|替换矩阵"></h2>
+<p data-t="Pick a cell to check one swap. Rows go silent first. All other mics stay on.|选择格子检查替换。先关闭所在行的话筒，其他话筒保持工作。"></p>
+<div id="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div class="key"><span data-t="✓ Available|✓ 可用"></span><span data-t="S Spacing|S 间距"></span><span data-t="2 / 3 IM sources|2 / 3 互调源数"></span></div>
+</section>
+<section class="card detail">
+<h2 data-t="Swap check|替换检查"></h2>
+<div role="status" id="detail"></div>
+<div class="bar" id="nav"><button id="prev" data-t="← Previous|← 上一个"></button><button id="next" data-t="Next →|下一个 →"></button></div>
+<p id="single" data-t="Test one change at a time. A new interference source or a transmitter still on air needs a fresh site check.|只检查单次替换。若有新干扰源或发射机仍在发射，请重新现场检查。"></p>
+</section></div>
+<section class="card export bar"><h2 data-t="Save this setup|保存当前方案"></h2>
+<button id="job" data-t="Input JSON|输入 JSON"></button><button id="report" data-t="Report JSON|报告 JSON"></button><button id="csv" class="primary" data-t="Swap CSV|替换表 CSV"></button>
+</section>
+</div>
+<footer><span data-t="Planning only. Use locally permitted frequencies and confirm with a scan and soundcheck. No data upload.|仅辅助规划。使用当地许可频率，并扫描现场频谱、试音确认。数据不上传。"></span> · <a href="./LICENSE" data-t="MIT licence|MIT 许可"></a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle" data-t="Plan a single change|规划单路替换"></h2>
+<p data-t="Supply 2–22 pre-screened frequencies for interchangeable radios. The chart marks candidate positions in MHz, not measured power. Close marks can overlap. Use the table for exact values.|输入 2 至 22 个经过预筛、设备通用的频率。图中标记为候选频率位置（MHz），不表示实测功率。相近点可能重叠，精确数值见表格。"></p>
+<p data-t="The planner maximises active channels at your requested minimum, then the fewest alternatives on any row, then the total number of valid swaps. One idle frequency may serve several rows, separately. Primary first maximises active count and breaks ties by frequency alone.|按指定的最少备选数，先求最多主频，再最大化最少备选数，最后最大化可行替换总数。同一闲置频率可分别用于多行。主频优先模式只求最多主频，同分按频率排序。"></p>
+<p data-t="Rows show active MHz and counts. Columns show idle MHz. Use arrow keys within the table. S means carriers too close. 2 or 3 means a third-order mix falls too near another carrier. Equality with a threshold passes. One reason is shown per blocked cell.|行列出主频及备选数，列为闲置频率，单位 MHz。矩阵内可用方向键。S 表示主频间距过小。2 或 3 表示由相应数量发射机形成的三阶互调产物太接近另一主频。等于阈值可通过。每格仅显示一个阻碍原因。"></p>
+<p data-t="No prediction of RF levels, external signals, higher orders, receiver behaviour or legal availability. Example frequencies and limits are synthetic. Save before refreshing.|不预测场强、外部信号、高阶互调、接收机特性或法规许可。样例频率和阈值均为合成。刷新前请保存。"></p>
+<button id="close" data-t="Close|关闭"></button></dialog>
+<dialog id="editor" aria-labelledby="editorTitle"><h2 id="editorTitle" data-t="Edit frequencies|编辑频率"></h2>
+<form id="form" novalidate>
+<label><span data-t="Candidate frequencies · MHz|候选频率 · MHz"></span><textarea id="data" rows="6" maxlength="4096" spellcheck="false"></textarea></label>
+<p data-t="2–22 unique values, 100 to 999.999 MHz. Use a decimal point. Spaces, commas and new lines separate entries. All mics must support every frequency.|2 至 22 个不同值，100 至 999.999 MHz。小数点用英文句点，空格、逗号或换行分隔。所有话筒必须支持全部候选频率。"></p>
+<label><span data-t="Carrier spacing · kHz|载频最小间距 · kHz"></span><input id="spacing" inputmode="numeric"></label>
+<label><span data-t="Third-order guard · kHz|三阶互调保护间隔 · kHz"></span><input id="guard" inputmode="numeric"></label>
+<p data-t="Whole kHz. 1 ≤ guard ≤ spacing ≤ 10000. Use your equipment profile. Applying resets the target to one.|整千赫。1 ≤ 保护间隔 ≤ 间距 ≤ 10000。按设备参数设置。应用后每路备选目标重置为 1。"></p>
+<p role="alert" id="invalid"></p><div class="bar"><button type="button" id="cancel" data-t="Cancel|取消"></button><button class="primary" id="apply" data-t="Apply|应用"></button></div>
+</form></dialog>
+</body></html>

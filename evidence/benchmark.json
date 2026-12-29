@@ -1,0 +1,1051 @@
+{
+  "seed": 1103167470,
+  "groups": [
+    "regular",
+    "jittered",
+    "packed",
+    "wide",
+    "split",
+    "pairedControl"
+  ],
+  "sizes": [
+    7,
+    10,
+    13,
+    16
+  ],
+  "warmups": 24,
+  "design": "Synthetic. Each group and size uses all 24 method orders. Single thread, one run to completion per input and method.",
+  "timing": "Robust returns all thresholds. Primary and greedy choose without a target. Repair adds greedy deletions to primary for k=1. Spacing-only optimises k=1. Audits and full-model rescoring of the ablation are outside timing.",
+  "all": {
+    "jobs": 576,
+    "thresholds": [
+      {
+        "k": 0,
+        "activeSum": 3338,
+        "capacityKept": 576,
+        "greedy": {
+          "meetsReserve": 576,
+          "meetsReserveAtCapacity": 391
+        },
+        "primary": {
+          "meetsReserve": 576,
+          "meetsReserveAtCapacity": 576
+        }
+      },
+      {
+        "k": 1,
+        "activeSum": 2973,
+        "capacityKept": 211,
+        "greedy": {
+          "meetsReserve": 246,
+          "meetsReserveAtCapacity": 237
+        },
+        "primary": {
+          "meetsReserve": 169,
+          "meetsReserveAtCapacity": 169
+        }
+      },
+      {
+        "k": 2,
+        "activeSum": 2781,
+        "capacityKept": 73,
+        "greedy": {
+          "meetsReserve": 58,
+          "meetsReserveAtCapacity": 57
+        },
+        "primary": {
+          "meetsReserve": 21,
+          "meetsReserveAtCapacity": 21
+        }
+      }
+    ],
+    "k1vsRepair": {
+      "moreActive": 42,
+      "equalActive": 534,
+      "extraActiveSum": 42
+    },
+    "k1SpacingOnly": {
+      "invalidActive": 378,
+      "validButNoReserve": 23,
+      "meetsReserve": 175
+    }
+  },
+  "byGroup": {
+    "regular": {
+      "jobs": 96,
+      "thresholds": [
+        {
+          "k": 0,
+          "activeSum": 421,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 75
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 1,
+          "activeSum": 372,
+          "capacityKept": 47,
+          "greedy": {
+            "meetsReserve": 68,
+            "meetsReserveAtCapacity": 68
+          },
+          "primary": {
+            "meetsReserve": 47,
+            "meetsReserveAtCapacity": 47
+          }
+        },
+        {
+          "k": 2,
+          "activeSum": 372,
+          "capacityKept": 47,
+          "greedy": {
+            "meetsReserve": 38,
+            "meetsReserveAtCapacity": 38
+          },
+          "primary": {
+            "meetsReserve": 17,
+            "meetsReserveAtCapacity": 17
+          }
+        }
+      ],
+      "k1vsRepair": {
+        "moreActive": 0,
+        "equalActive": 96,
+        "extraActiveSum": 0
+      },
+      "k1SpacingOnly": {
+        "invalidActive": 93,
+        "validButNoReserve": 3,
+        "meetsReserve": 0
+      }
+    },
+    "jittered": {
+      "jobs": 96,
+      "thresholds": [
+        {
+          "k": 0,
+          "activeSum": 550,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 46
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 1,
+          "activeSum": 472,
+          "capacityKept": 18,
+          "greedy": {
+            "meetsReserve": 34,
+            "meetsReserveAtCapacity": 29
+          },
+          "primary": {
+            "meetsReserve": 4,
+            "meetsReserveAtCapacity": 4
+          }
+        },
+        {
+          "k": 2,
+          "activeSum": 450,
+          "capacityKept": 4,
+          "greedy": {
+            "meetsReserve": 12,
+            "meetsReserveAtCapacity": 11
+          },
+          "primary": {
+            "meetsReserve": 1,
+            "meetsReserveAtCapacity": 1
+          }
+        }
+      ],
+      "k1vsRepair": {
+        "moreActive": 14,
+        "equalActive": 82,
+        "extraActiveSum": 14
+      },
+      "k1SpacingOnly": {
+        "invalidActive": 90,
+        "validButNoReserve": 3,
+        "meetsReserve": 3
+      }
+    },
+    "packed": {
+      "jobs": 96,
+      "thresholds": [
+        {
+          "k": 0,
+          "activeSum": 387,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 74
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 1,
+          "activeSum": 336,
+          "capacityKept": 45,
+          "greedy": {
+            "meetsReserve": 34,
+            "meetsReserveAtCapacity": 33
+          },
+          "primary": {
+            "meetsReserve": 20,
+            "meetsReserveAtCapacity": 20
+          }
+        },
+        {
+          "k": 2,
+          "activeSum": 312,
+          "capacityKept": 22,
+          "greedy": {
+            "meetsReserve": 8,
+            "meetsReserveAtCapacity": 8
+          },
+          "primary": {
+            "meetsReserve": 3,
+            "meetsReserveAtCapacity": 3
+          }
+        }
+      ],
+      "k1vsRepair": {
+        "moreActive": 25,
+        "equalActive": 71,
+        "extraActiveSum": 25
+      },
+      "k1SpacingOnly": {
+        "invalidActive": 57,
+        "validButNoReserve": 8,
+        "meetsReserve": 31
+      }
+    },
+    "wide": {
+      "jobs": 96,
+      "thresholds": [
+        {
+          "k": 0,
+          "activeSum": 763,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 50
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 1,
+          "activeSum": 669,
+          "capacityKept": 2,
+          "greedy": {
+            "meetsReserve": 5,
+            "meetsReserveAtCapacity": 4
+          },
+          "primary": {
+            "meetsReserve": 1,
+            "meetsReserveAtCapacity": 1
+          }
+        },
+        {
+          "k": 2,
+          "activeSum": 642,
+          "capacityKept": 0,
+          "greedy": {
+            "meetsReserve": 0,
+            "meetsReserveAtCapacity": 0
+          },
+          "primary": {
+            "meetsReserve": 0,
+            "meetsReserveAtCapacity": 0
+          }
+        }
+      ],
+      "k1vsRepair": {
+        "moreActive": 1,
+        "equalActive": 95,
+        "extraActiveSum": 1
+      },
+      "k1SpacingOnly": {
+        "invalidActive": 75,
+        "validButNoReserve": 2,
+        "meetsReserve": 19
+      }
+    },
+    "split": {
+      "jobs": 96,
+      "thresholds": [
+        {
+          "k": 0,
+          "activeSum": 689,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 50
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 1,
+          "activeSum": 596,
+          "capacityKept": 3,
+          "greedy": {
+            "meetsReserve": 9,
+            "meetsReserveAtCapacity": 7
+          },
+          "primary": {
+            "meetsReserve": 1,
+            "meetsReserveAtCapacity": 1
+          }
+        },
+        {
+          "k": 2,
+          "activeSum": 573,
+          "capacityKept": 0,
+          "greedy": {
+            "meetsReserve": 0,
+            "meetsReserveAtCapacity": 0
+          },
+          "primary": {
+            "meetsReserve": 0,
+            "meetsReserveAtCapacity": 0
+          }
+        }
+      ],
+      "k1vsRepair": {
+        "moreActive": 2,
+        "equalActive": 94,
+        "extraActiveSum": 2
+      },
+      "k1SpacingOnly": {
+        "invalidActive": 63,
+        "validButNoReserve": 7,
+        "meetsReserve": 26
+      }
+    },
+    "pairedControl": {
+      "jobs": 96,
+      "thresholds": [
+        {
+          "k": 0,
+          "activeSum": 528,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 1,
+          "activeSum": 528,
+          "capacityKept": 96,
+          "greedy": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          },
+          "primary": {
+            "meetsReserve": 96,
+            "meetsReserveAtCapacity": 96
+          }
+        },
+        {
+          "k": 2,
+          "activeSum": 432,
+          "capacityKept": 0,
+          "greedy": {
+            "meetsReserve": 0,
+            "meetsReserveAtCapacity": 0
+          },
+          "primary": {
+            "meetsReserve": 0,
+            "meetsReserveAtCapacity": 0
+          }
+        }
+      ],
+      "k1vsRepair": {
+        "moreActive": 0,
+        "equalActive": 96,
+        "extraActiveSum": 0
+      },
+      "k1SpacingOnly": {
+        "invalidActive": 0,
+        "validButNoReserve": 0,
+        "meetsReserve": 96
+      }
+    }
+  },
+  "examples": {
+    "biggestRepairGap": {
+      "group": "packed",
+      "job": {
+        "freq": [
+          513075,
+          513175,
+          513325,
+          513475,
+          513650,
+          513725,
+          514300,
+          514575,
+          515000,
+          515200,
+          515525,
+          515625,
+          515825
+        ],
+        "spacing": 450,
+        "guard": 75
+      },
+      "robust": [
+        {
+          "active": [
+            513175,
+            514300,
+            515000,
+            515825
+          ],
+          "min": 2,
+          "total": 9
+        },
+        {
+          "active": [
+            513175,
+            514300,
+            515000,
+            515825
+          ],
+          "min": 2,
+          "total": 9
+        },
+        {
+          "active": [
+            513175,
+            514300,
+            515000,
+            515825
+          ],
+          "min": 2,
+          "total": 9
+        }
+      ],
+      "greedy": {
+        "active": [
+          513075,
+          513650,
+          514300,
+          515200
+        ],
+        "min": 0,
+        "total": 5
+      },
+      "primary": {
+        "active": [
+          513075,
+          513650,
+          514300,
+          515200
+        ],
+        "min": 0,
+        "total": 5
+      },
+      "repaired": {
+        "active": [
+          513075,
+          513650,
+          514300
+        ],
+        "min": 5,
+        "total": 16
+      },
+      "spacingOnly": {
+        "active": [
+          513075,
+          513650,
+          514300,
+          515000
+        ],
+        "min": 3,
+        "total": 15
+      },
+      "blocked": [
+        514300,
+        514300,
+        513650,
+        515000
+      ],
+      "rescored": null
+    },
+    "biggestReserveCost": {
+      "group": "regular",
+      "job": {
+        "freq": [
+          508925,
+          509525,
+          510125,
+          510725,
+          511325,
+          511925,
+          512525
+        ],
+        "spacing": 375,
+        "guard": 125
+      },
+      "robust": [
+        {
+          "active": [
+            508925,
+            509525,
+            511325,
+            512525
+          ],
+          "min": 0,
+          "total": 0
+        },
+        {
+          "active": [
+            508925,
+            509525,
+            511325
+          ],
+          "min": 3,
+          "total": 10
+        },
+        {
+          "active": [
+            508925,
+            509525,
+            511325
+          ],
+          "min": 3,
+          "total": 10
+        }
+      ],
+      "greedy": {
+        "active": [
+          508925,
+          509525,
+          510725
+        ],
+        "min": 2,
+        "total": 8
+      },
+      "primary": {
+        "active": [
+          508925,
+          509525,
+          511325,
+          512525
+        ],
+        "min": 0,
+        "total": 0
+      },
+      "repaired": {
+        "active": [
+          508925,
+          509525,
+          511325
+        ],
+        "min": 3,
+        "total": 10
+      },
+      "spacingOnly": {
+        "active": [
+          508925,
+          509525,
+          510125,
+          510725,
+          511325,
+          511925
+        ],
+        "min": 1,
+        "total": 6
+      },
+      "blocked": [
+        508925,
+        510725,
+        509525,
+        510125
+      ],
+      "rescored": null
+    },
+    "invalidSpacingPlan": {
+      "group": "regular",
+      "job": {
+        "freq": [
+          508925,
+          509525,
+          510125,
+          510725,
+          511325,
+          511925,
+          512525
+        ],
+        "spacing": 375,
+        "guard": 125
+      },
+      "robust": [
+        {
+          "active": [
+            508925,
+            509525,
+            511325,
+            512525
+          ],
+          "min": 0,
+          "total": 0
+        },
+        {
+          "active": [
+            508925,
+            509525,
+            511325
+          ],
+          "min": 3,
+          "total": 10
+        },
+        {
+          "active": [
+            508925,
+            509525,
+            511325
+          ],
+          "min": 3,
+          "total": 10
+        }
+      ],
+      "greedy": {
+        "active": [
+          508925,
+          509525,
+          510725
+        ],
+        "min": 2,
+        "total": 8
+      },
+      "primary": {
+        "active": [
+          508925,
+          509525,
+          511325,
+          512525
+        ],
+        "min": 0,
+        "total": 0
+      },
+      "repaired": {
+        "active": [
+          508925,
+          509525,
+          511325
+        ],
+        "min": 3,
+        "total": 10
+      },
+      "spacingOnly": {
+        "active": [
+          508925,
+          509525,
+          510125,
+          510725,
+          511325,
+          511925
+        ],
+        "min": 1,
+        "total": 6
+      },
+      "blocked": [
+        508925,
+        510725,
+        509525,
+        510125
+      ],
+      "rescored": null
+    },
+    "lostReserve": {
+      "group": "split",
+      "job": {
+        "freq": [
+          507775,
+          508625,
+          509125,
+          510325,
+          520300,
+          520375,
+          521100
+        ],
+        "spacing": 400,
+        "guard": 150
+      },
+      "robust": [
+        {
+          "active": [
+            507775,
+            508625,
+            509125,
+            510325,
+            521100
+          ],
+          "min": 0,
+          "total": 6
+        },
+        {
+          "active": [
+            507775,
+            508625,
+            509125,
+            510325
+          ],
+          "min": 3,
+          "total": 12
+        },
+        {
+          "active": [
+            507775,
+            508625,
+            509125,
+            510325
+          ],
+          "min": 3,
+          "total": 12
+        }
+      ],
+      "greedy": {
+        "active": [
+          507775,
+          508625,
+          509125,
+          510325,
+          520300
+        ],
+        "min": 0,
+        "total": 4
+      },
+      "primary": {
+        "active": [
+          507775,
+          508625,
+          509125,
+          510325,
+          520300
+        ],
+        "min": 0,
+        "total": 4
+      },
+      "repaired": {
+        "active": [
+          507775,
+          508625,
+          509125,
+          510325
+        ],
+        "min": 3,
+        "total": 12
+      },
+      "spacingOnly": {
+        "active": [
+          507775,
+          508625,
+          509125,
+          510325,
+          521100
+        ],
+        "min": 2,
+        "total": 10
+      },
+      "blocked": null,
+      "rescored": {
+        "active": [
+          507775,
+          508625,
+          509125,
+          510325,
+          521100
+        ],
+        "min": 0,
+        "total": 6
+      }
+    },
+    "noChange": {
+      "group": "pairedControl",
+      "job": {
+        "freq": [
+          503625,
+          503650,
+          508225,
+          508250,
+          513225,
+          513250,
+          513275
+        ],
+        "spacing": 275,
+        "guard": 25
+      },
+      "robust": [
+        {
+          "active": [
+            503625,
+            508225,
+            513225
+          ],
+          "min": 1,
+          "total": 4
+        },
+        {
+          "active": [
+            503625,
+            508225,
+            513225
+          ],
+          "min": 1,
+          "total": 4
+        },
+        {
+          "active": [
+            503625,
+            508225
+          ],
+          "min": 4,
+          "total": 8
+        }
+      ],
+      "greedy": {
+        "active": [
+          503625,
+          508225,
+          513225
+        ],
+        "min": 1,
+        "total": 4
+      },
+      "primary": {
+        "active": [
+          503625,
+          508225,
+          513225
+        ],
+        "min": 1,
+        "total": 4
+      },
+      "repaired": {
+        "active": [
+          503625,
+          508225,
+          513225
+        ],
+        "min": 1,
+        "total": 4
+      },
+      "spacingOnly": {
+        "active": [
+          503625,
+          508225,
+          513225
+        ],
+        "min": 1,
+        "total": 4
+      },
+      "blocked": null,
+      "rescored": {
+        "active": [
+          503625,
+          508225,
+          513225
+        ],
+        "min": 1,
+        "total": 4
+      }
+    }
+  },
+  "stress": {
+    "sparse": {
+      "job": {
+        "freq": [
+          500000,
+          504700,
+          509600,
+          514700,
+          520000,
+          523200,
+          528900,
+          532500,
+          538600,
+          542600,
+          546800,
+          551200,
+          555800,
+          560600,
+          565600,
+          570800,
+          573900,
+          579500,
+          583000,
+          589000,
+          592900,
+          597000
+        ],
+        "spacing": 300,
+        "guard": 100
+      },
+      "k0": {
+        "active": [
+          500000,
+          504700,
+          509600,
+          514700,
+          520000,
+          523200,
+          528900,
+          532500,
+          538600,
+          542600,
+          546800,
+          551200,
+          555800,
+          560600,
+          565600,
+          570800,
+          573900,
+          579500,
+          583000,
+          589000,
+          592900,
+          597000
+        ],
+        "min": 0,
+        "total": 0
+      },
+      "k1": {
+        "active": [
+          500000,
+          504700,
+          509600,
+          514700,
+          520000,
+          523200,
+          528900,
+          532500,
+          538600,
+          542600,
+          546800,
+          551200,
+          555800,
+          560600,
+          565600,
+          570800,
+          573900,
+          579500,
+          583000,
+          589000,
+          592900
+        ],
+        "min": 1,
+        "total": 21
+      }
+    },
+    "dense": {
+      "job": {
+        "freq": [
+          500000,
+          500125,
+          500250,
+          500375,
+          500500,
+          500625,
+          500750,
+          500875,
+          501000,
+          501125,
+          501250,
+          501375,
+          501500,
+          501625,
+          501750,
+          501875,
+          502000,
+          502125,
+          502250,
+          502375,
+          502500,
+          502625
+        ],
+        "spacing": 300,
+        "guard": 100
+      },
+      "k0": {
+        "active": [
+          500000,
+          500375,
+          500875,
+          501875,
+          502625
+        ],
+        "min": 1,
+        "total": 10
+      },
+      "k1": {
+        "active": [
+          500000,
+          500375,
+          500875,
+          501875,
+          502625
+        ],
+        "min": 1,
+        "total": 10
+      }
+    }
+  },
+  "ms": {
+    "robust": {
+      "p50": 0.11635,
+      "p95": 1.7136,
+      "max": 4.80956
+    },
+    "greedy": {
+      "p50": 0.03691,
+      "p95": 0.22827,
+      "max": 2.2265
+    },
+    "primary": {
+      "p50": 0.12917,
+      "p95": 1.81668,
+      "max": 5.95584
+    },
+    "spacingOnly": {
+      "p50": 0.0138,
+      "p95": 0.1539,
+      "max": 1.44535
+    },
+    "primaryWithRepair": {
+      "p50": 0.24361,
+      "p95": 3.08653,
+      "max": 12.06502
+    },
+    "sparse": 256.13829,
+    "dense": 94.8374
+  },
+  "rssKiB": 66260
+}
