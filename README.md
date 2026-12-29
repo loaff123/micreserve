@@ -1,6 +1,6 @@
 # MicReserve
 
-[简体中文](#简体中文)
+[Open MicReserve](https://loaff123.github.io/micreserve/) · [简体中文](#简体中文)
 
 Seven microphones fit the stage example. One maximum-size lineup leaves a microphone with no substitute. Change just one primary frequency from 552.975 to 553.325 MHz and all seven have at least one alternative.
 
